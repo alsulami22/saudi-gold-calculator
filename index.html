@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حاسبة الذهب</title>
-<meta name="description" content="سعر الذهب اليوم في السعودية وحساب مصنعية وربح المحل">
+<meta name="description" content="سعر الذهب اليوم في السعودية وحساب المصنعية وربح المحل">
 <meta name="theme-color" content="#1c1712">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -15,88 +15,65 @@
 <meta name="apple-mobile-web-app-title" content="حاسبة الذهب">
 <style>
   :root {
-    --bg: #f6f3ec;
-    --card: #ffffff;
-    --ink: #1f1a14;
-    --muted: #6f665a;
-    --line: #e4ddcf;
-    --gold: #a87a1c;
-    --gold-soft: #f3e7c8;
-    --field: #fbf9f4;
-    --focus: #c9971f;
-    --good: #1f7a4d;
-    --bad: #b3261e;
+    --bg: #f6f3ec; --card: #ffffff; --ink: #1f1a14; --muted: #6f665a; --line: #e4ddcf;
+    --gold: #a87a1c; --gold-soft: #f3e7c8; --field: #fbf9f4; --focus: #c9971f; --bad: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14110d;
-      --card: #1e1a15;
-      --ink: #f1ebe0;
-      --muted: #a89e8f;
-      --line: #342d24;
-      --gold: #e0b450;
-      --gold-soft: #3a2f1a;
-      --field: #17140f;
-      --focus: #e0b450;
-      --good: #5cc48f;
-      --bad: #f08a80;
+      --bg: #14110d; --card: #1e1a15; --ink: #f1ebe0; --muted: #a89e8f; --line: #342d24;
+      --gold: #e0b450; --gold-soft: #3a2f1a; --field: #17140f; --focus: #e0b450; --bad: #f08a80;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 16px; line-height: 1.5;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
-  main { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+  main { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 16px; }
   h1 { font-size: 22px; margin: 0; }
-  h2 { font-size: 16px; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-  .price-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .status { font-size: 13px; color: var(--muted); }
+  .step { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+  .step:not(:first-child) { margin-top: 20px; }
+  .status { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
   .status.err { color: var(--bad); }
-  .karats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .karats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .karat {
     border: 1px solid var(--line); background: var(--field); color: var(--ink);
     border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; font: inherit;
   }
-  .karat b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
-  .karat span { display: block; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .karat b { display: block; font-size: 14px; color: var(--muted); }
+  .karat span { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .karat small { display: block; font-size: 11px; color: var(--muted); }
   .karat[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
   .karat[aria-pressed="true"] b { color: var(--gold); }
   .btn {
     border: 1px solid var(--line); background: var(--field); color: var(--ink);
     border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
   }
-  .btn:active { transform: scale(.97); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .full { grid-column: 1 / -1; }
-  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   .field { position: relative; }
-  input {
-    width: 100%; font: inherit; font-size: 18px; font-weight: 600; color: var(--ink);
-    background: var(--field); border: 1px solid var(--line); border-radius: 10px;
-    padding: 10px 12px; padding-left: 44px; direction: ltr; text-align: right;
+  input[type="text"] {
+    width: 100%; font: inherit; font-size: 20px; font-weight: 600; color: var(--ink);
+    background: var(--field); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; padding-left: 50px; direction: ltr; text-align: right;
     font-variant-numeric: tabular-nums;
   }
-  input:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
-  input.anchor { border-color: var(--gold); background: var(--gold-soft); }
-  .unit { position: absolute; left: 10px; bottom: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
-  .hint { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
-  .sub { font-size: 13px; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
-  .sum { display: grid; gap: 8px; }
+  input[type="text"]:focus { outline: 2px solid var(--focus); border-color: transparent; }
+  .unit { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--muted); pointer-events: none; }
+  .check { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 16px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--gold); margin: 0; }
+  .result { text-align: center; padding: 20px 16px; }
+  .result .label { color: var(--muted); font-size: 15px; }
+  .result .big { font-size: 34px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .result .per { font-size: 15px; color: var(--muted); }
+  .rows { display: grid; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); text-align: right; }
   .row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
   .row b { font-variant-numeric: tabular-nums; }
-  .row.total { border-top: 1px solid var(--line); padding-top: 8px; font-size: 17px; }
+  .row.total { font-size: 17px; }
   .warn { color: var(--bad); font-size: 14px; margin: 10px 0 0; }
-  .pos { color: var(--good); }
-  .neg { color: var(--bad); }
   footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
   [hidden] { display: none !important; }
 </style>
@@ -108,114 +85,45 @@
     <button class="btn" id="refresh" type="button">تحديث السعر</button>
   </header>
 
-  <!-- سعر السوق -->
   <section class="card">
-    <div class="price-head">
-      <h2>سعر الجرام اليوم (ريال)</h2>
-      <span class="status" id="status">جارٍ جلب السعر…</span>
-    </div>
+    <p class="step">١. اختر العيار</p>
     <div class="karats" id="karats"></div>
-    <div class="grid" style="margin-top:12px">
-      <div class="field full">
-        <label for="market">سعر السوق لجرام العيار المختار (يمكن تعديله يدوياً)</label>
-        <input id="market" inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
+    <p class="status" id="status">جارٍ جلب السعر…</p>
+
+    <p class="step">٢. وزن القطعة</p>
+    <div class="field">
+      <input type="text" id="grams" inputmode="decimal" autocomplete="off" placeholder="0">
+      <span class="unit">جرام</span>
     </div>
+
+    <p class="step">٣. السعر الذي ذكره المحل للقطعة</p>
+    <div class="field">
+      <input type="text" id="shop" inputmode="decimal" autocomplete="off" placeholder="0">
+      <span class="unit">ر.س</span>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="tax">
+      <span>إضافة ضريبة القيمة المضافة 15%</span>
+    </label>
   </section>
 
-  <!-- بيانات القطعة -->
-  <section class="card">
-    <h2>بيانات القطعة</h2>
-    <div class="grid">
-      <div class="field">
-        <label for="grams">الوزن</label>
-        <input id="grams" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">جرام</span>
-      </div>
-      <div class="field">
-        <label for="taxRate">نسبة الضريبة</label>
-        <input id="taxRate" inputmode="decimal" autocomplete="off"><span class="unit">%</span>
-      </div>
-    </div>
+  <section class="card result">
+    <div class="label">المصنعية + ربح المحل</div>
+    <div class="big" id="extra">—</div>
+    <div class="per" id="extraPg"></div>
+    <p class="warn" id="warn" hidden>سعر المحل أقل من قيمة الذهب بسعر السوق، تأكد من العيار والوزن.</p>
 
-    <p class="sub">سعر المحل — أدخل أي خانة وتتعدّل البقية</p>
-    <div class="grid">
-      <div class="field">
-        <label for="ppgEx">سعر الجرام بدون ضريبة</label>
-        <input id="ppgEx" data-shop inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="ppgInc">سعر الجرام شامل الضريبة</label>
-        <input id="ppgInc" data-shop inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="totEx">سعر القطعة بدون ضريبة</label>
-        <input id="totEx" data-shop inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="totInc">سعر القطعة شامل الضريبة</label>
-        <input id="totInc" data-shop inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field full">
-        <label for="taxAmt">قيمة الضريبة على القطعة</label>
-        <input id="taxAmt" data-shop inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-    </div>
-    <p class="hint">الخانة المظلّلة هي التي أدخلتها أنت. إذا غيّرت الوزن أو الضريبة تبقى قيمتها ثابتة وتُعاد حساب البقية منها.</p>
-  </section>
-
-  <!-- النتيجة -->
-  <section class="card">
-    <h2>الفرق عن سعر السوق (بدون ضريبة)</h2>
-    <div class="sum">
-      <div class="row"><span>قيمة الذهب بسعر السوق</span><b id="rMarketTot">—</b></div>
-      <div class="row"><span>الفرق للجرام</span><b id="rDiffPg">—</b></div>
-      <div class="row"><span>الفرق للقطعة</span><b id="rDiffTot">—</b></div>
-      <div class="row"><span>نسبة الزيادة على سعر السوق</span><b id="rMarkup">—</b></div>
-    </div>
-    <p class="warn" id="warn" hidden>سعر المحل أقل من سعر السوق، تأكد من الأرقام أو العيار.</p>
-
-    <p class="sub">تقسيم الفرق — عدّل النسبة أو أي مبلغ</p>
-    <div class="grid">
-      <div class="field">
-        <label for="shareM">نصيب ربح المحل</label>
-        <input id="shareM" data-split inputmode="decimal" autocomplete="off"><span class="unit">%</span>
-      </div>
-      <div class="field">
-        <label for="shareW">نصيب المصنعية</label>
-        <input id="shareW" data-split inputmode="decimal" autocomplete="off"><span class="unit">%</span>
-      </div>
-      <div class="field">
-        <label for="mPg">ربح المحل للجرام</label>
-        <input id="mPg" data-split inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="wPg">المصنعية للجرام</label>
-        <input id="wPg" data-split inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="mTot">ربح المحل للقطعة</label>
-        <input id="mTot" data-split inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-      <div class="field">
-        <label for="wTot">المصنعية للقطعة</label>
-        <input id="wTot" data-split inputmode="decimal" autocomplete="off"><span class="unit">ر.س</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>تفصيل الفاتورة</h2>
-    <div class="sum">
-      <div class="row"><span>قيمة الذهب</span><b id="bGold">—</b></div>
-      <div class="row"><span>المصنعية</span><b id="bWork">—</b></div>
-      <div class="row"><span>ربح المحل</span><b id="bProfit">—</b></div>
-      <div class="row"><span>الضريبة</span><b id="bTax">—</b></div>
-      <div class="row total"><span>الإجمالي</span><b id="bTotal">—</b></div>
+    <div class="rows">
+      <div class="row"><span>قيمة الذهب بسعر السوق</span><b id="gold">—</b></div>
+      <div class="row"><span>المصنعية + الربح</span><b id="extra2">—</b></div>
+      <div class="row" id="taxRow" hidden><span>الضريبة 15%</span><b id="taxAmt">—</b></div>
+      <div class="row total"><span>الإجمالي الذي ستدفعه</span><b id="total">—</b></div>
     </div>
   </section>
 
   <footer>
-    السعر محسوب من سعر الأونصة العالمي × 3.75 ريال للدولار ÷ 31.1035 جرام، وقد يختلف قليلاً عن لوحة المحل.
+    سعر الجرام محسوب من سعر الأونصة العالمي × 3.75 ريال للدولار ÷ 31.1035 جرام، وقد يختلف قليلاً عن لوحة المحل.
   </footer>
 </main>
 
@@ -225,203 +133,66 @@
 
   const OZ_GRAMS = 31.1034768;
   const USD_SAR = 3.75;
+  const TAX = 0.15;
   const KARATS = [24, 22, 21, 18];
-  const STORE_KEY = 'gold-calc-v1';
+  const STORE_KEY = 'gold-calc-v2';
 
   const $ = (id) => document.getElementById(id);
 
-  // ---------- أرقام ----------
-  // يقبل الأرقام العربية الهندية والفواصل العربية
+  // يقبل الأرقام العربية والفاصلة العربية
   function parseNum(str) {
-    if (str == null) return null;
-    const s = String(str)
-      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    const s = String(str || '')
+      .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660)
+      .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06F0)
       .replace(/[٫,]/g, '.')
-      .replace(/[^\d.\-]/g, '');
-    if (s === '' || s === '.' || s === '-') return null;
+      .replace(/[^\d.]/g, '');
     const n = parseFloat(s);
     return Number.isFinite(n) ? n : null;
   }
-  const fmt = (n, d = 2) =>
-    n == null || !Number.isFinite(n) ? '' : (Math.round(n * 10 ** d) / 10 ** d).toFixed(d);
-  const money = (n) =>
-    n == null || !Number.isFinite(n) ? '—'
-      : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+  const money = (n) => n == null || !Number.isFinite(n) ? '—'
+    : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
 
   // ---------- الحالة ----------
-  const state = {
-    m24: null,          // سعر جرام عيار 24 (ريال)
-    manualMarket: false,
-    priceTime: null,
-    karat: 21,
-    grams: null,
-    taxRate: 15,
-    anchor: null,       // { key, val } آخر خانة سعر أدخلها المستخدم
-    shareM: 50,         // نسبة ربح المحل من الفرق
-  };
-
-  function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-      Object.assign(state, saved);
-    } catch (_) { /* تجاهل */ }
-  }
-  function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) { /* تجاهل */ }
-  }
-
-  // ---------- الحسابات ----------
-  const marketPg = () => (state.m24 == null ? null : state.m24 * state.karat / 24);
-  const t = () => (state.taxRate || 0) / 100;
-
-  // يشتق سعر الجرام والإجمالي (بدون ضريبة) من الخانة المرجعية
-  function shopEx() {
-    const a = state.anchor;
-    const g = state.grams;
-    if (!a || a.val == null) return { pg: null, tot: null };
-    let pg = null, tot = null;
-    switch (a.key) {
-      case 'ppgEx': pg = a.val; break;
-      case 'ppgInc': pg = a.val / (1 + t()); break;
-      case 'totEx': tot = a.val; break;
-      case 'totInc': tot = a.val / (1 + t()); break;
-      case 'taxAmt': tot = t() > 0 ? a.val / t() : null; break;
-    }
-    if (pg != null && g) tot = pg * g;
-    if (tot != null && pg == null && g) pg = tot / g;
-    return { pg, tot };
-  }
-
-  function compute() {
-    const mpg = marketPg();
-    const g = state.grams;
-    const { pg, tot } = shopEx();
-    const r = {
-      mpg, pg, tot,
-      ppgInc: pg == null ? null : pg * (1 + t()),
-      totInc: tot == null ? null : tot * (1 + t()),
-      taxAmt: tot == null ? null : tot * t(),
-      marketTot: mpg != null && g ? mpg * g : null,
-    };
-    r.diffPg = pg != null && mpg != null ? pg - mpg : null;
-    r.diffTot = r.diffPg != null && g ? r.diffPg * g : null;
-    r.markup = r.diffPg != null && mpg ? (r.diffPg / mpg) * 100 : null;
-    const sm = state.shareM / 100;
-    r.mPg = r.diffPg == null ? null : r.diffPg * sm;
-    r.wPg = r.diffPg == null ? null : r.diffPg * (1 - sm);
-    r.mTot = r.diffTot == null ? null : r.diffTot * sm;
-    r.wTot = r.diffTot == null ? null : r.diffTot * (1 - sm);
-    return r;
-  }
+  const state = { m24: null, priceTime: null, karat: 21, grams: '', shop: '', tax: false };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (_) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} };
 
   // ---------- العرض ----------
-  // يكتب في الخانة ما لم يكن المستخدم يكتب فيها الآن
-  function setField(id, val, d = 2) {
-    const el = $(id);
-    if (document.activeElement === el) return;
-    el.value = fmt(val, d);
-  }
-  function setText(id, val, signed = false) {
-    const el = $(id);
-    el.textContent = money(val);
-    el.classList.toggle('pos', signed && val > 0);
-    el.classList.toggle('neg', signed && val < 0);
-  }
-
   function renderKarats() {
     $('karats').innerHTML = KARATS.map((k) => `
       <button type="button" class="karat" data-k="${k}" aria-pressed="${k === state.karat}">
-        <b>عيار ${k}</b><span>${state.m24 == null ? '—' : fmt(state.m24 * k / 24)}</span>
+        <b>${k}</b>
+        <span>${state.m24 == null ? '—' : (state.m24 * k / 24).toFixed(2)}</span>
+        <small>ر.س/جرام</small>
       </button>`).join('');
   }
 
   function render() {
-    const r = compute();
     renderKarats();
-    setField('market', r.mpg);
-    setField('grams', state.grams, 3);
-    setField('taxRate', state.taxRate, 2);
+    const g = parseNum(state.grams);
+    const shop = parseNum(state.shop);
+    const mpg = state.m24 == null ? null : state.m24 * state.karat / 24;
 
-    setField('ppgEx', r.pg);
-    setField('ppgInc', r.ppgInc);
-    setField('totEx', r.tot);
-    setField('totInc', r.totInc);
-    setField('taxAmt', r.taxAmt);
-    document.querySelectorAll('[data-shop]').forEach((el) =>
-      el.classList.toggle('anchor', state.anchor && state.anchor.key === el.id));
+    const gold = mpg != null && g ? mpg * g : null;
+    const extra = gold != null && shop != null ? shop - gold : null;
+    const taxAmt = state.tax && shop != null ? shop * TAX : 0;
+    const total = shop != null ? shop + taxAmt : null;
 
-    setText('rMarketTot', r.marketTot);
-    setText('rDiffPg', r.diffPg, true);
-    setText('rDiffTot', r.diffTot, true);
-    $('rMarkup').textContent = r.markup == null ? '—' : fmt(r.markup, 1) + '%';
-    $('warn').hidden = !(r.diffPg != null && r.diffPg < 0);
-
-    setField('shareM', state.shareM, 1);
-    setField('shareW', 100 - state.shareM, 1);
-    setField('mPg', r.mPg);
-    setField('wPg', r.wPg);
-    setField('mTot', r.mTot);
-    setField('wTot', r.wTot);
-
-    setText('bGold', r.marketTot);
-    setText('bWork', r.wTot);
-    setText('bProfit', r.mTot);
-    setText('bTax', r.taxAmt);
-    setText('bTotal', r.totInc);
-
+    $('extra').textContent = money(extra);
+    $('extra2').textContent = money(extra);
+    $('extraPg').textContent = extra != null && g ? `أي ${money(extra / g)} لكل جرام` : '';
+    $('warn').hidden = !(extra != null && extra < 0);
+    $('gold').textContent = money(gold);
+    $('taxRow').hidden = !state.tax;
+    $('taxAmt').textContent = money(taxAmt);
+    $('total').textContent = money(total);
     save();
-  }
-
-  // ---------- الإدخال ----------
-  function onInput(e) {
-    const el = e.target;
-    if (el.tagName !== 'INPUT') return;
-    const v = parseNum(el.value);
-    const id = el.id;
-
-    if (id === 'market') {
-      state.m24 = v == null ? null : v * 24 / state.karat;
-      state.manualMarket = true;
-      setStatus('سعر يدوي');
-    } else if (id === 'grams') {
-      state.grams = v;
-    } else if (id === 'taxRate') {
-      state.taxRate = v == null ? 0 : v;
-    } else if (el.hasAttribute('data-shop')) {
-      state.anchor = v == null ? null : { key: id, val: v };
-    } else if (el.hasAttribute('data-split')) {
-      if (id === 'shareM' && v != null) state.shareM = clamp(v);
-      else if (id === 'shareW' && v != null) state.shareM = clamp(100 - v);
-      else if (v != null) {
-        // مبلغ: نحوله إلى نسبة من الفرق
-        const r = compute();
-        const base = id.endsWith('Pg') ? r.diffPg : r.diffTot;
-        if (base) {
-          const part = (v / base) * 100;
-          state.shareM = clamp(id.startsWith('m') ? part : 100 - part);
-        }
-      }
-    }
-    render();
-  }
-  const clamp = (n) => Math.min(100, Math.max(0, n));
-
-  // عند الخروج من الخانة نعيد تنسيق قيمتها
-  function onBlur() { render(); }
-
-  function onKarat(e) {
-    const b = e.target.closest('.karat');
-    if (!b) return;
-    state.karat = Number(b.dataset.k);
-    render();
   }
 
   // ---------- جلب السعر ----------
   function setStatus(msg, err = false) {
-    const el = $('status');
-    el.textContent = msg;
-    el.classList.toggle('err', err);
+    $('status').textContent = msg;
+    $('status').classList.toggle('err', err);
   }
 
   async function fetchJSON(url, ms = 8000) {
@@ -447,6 +218,11 @@
     },
   ];
 
+  function timeText(t) {
+    const d = new Date(t);
+    return isNaN(d) ? '' : d.toLocaleString('ar-SA-u-nu-latn', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
   async function refreshPrice() {
     setStatus('جارٍ جلب السعر…');
     for (const src of SOURCES) {
@@ -454,39 +230,32 @@
         const { usdOz, time } = await src();
         if (!(usdOz > 0)) throw new Error('bad');
         state.m24 = (usdOz / OZ_GRAMS) * USD_SAR;
-        state.manualMarket = false;
         state.priceTime = time;
-        showPriceTime();
+        setStatus('سعر السوق — آخر تحديث: ' + timeText(time));
         render();
         return;
       } catch (_) { /* جرّب المصدر التالي */ }
     }
-    if (state.m24 != null) {
-      showPriceTime(' (آخر سعر محفوظ — تعذّر التحديث)');
-    } else {
-      setStatus('تعذّر جلب السعر، أدخله يدوياً', true);
-    }
+    if (state.m24 != null) setStatus('تعذّر التحديث، يُعرض آخر سعر محفوظ: ' + timeText(state.priceTime), true);
+    else setStatus('تعذّر جلب السعر، تأكد من الاتصال واضغط «تحديث السعر»', true);
   }
 
-  function showPriceTime(extra = '') {
-    if (state.manualMarket) { setStatus('سعر يدوي'); return; }
-    if (!state.priceTime) { setStatus(extra.trim()); return; }
-    const d = new Date(state.priceTime);
-    const txt = isNaN(d) ? '' : d.toLocaleString('ar-SA-u-nu-latn', {
-      weekday: 'short', hour: 'numeric', minute: '2-digit',
-    });
-    setStatus('آخر تحديث: ' + txt + extra, !!extra);
-  }
+  // ---------- الأحداث ----------
+  $('karats').addEventListener('click', (e) => {
+    const b = e.target.closest('.karat');
+    if (!b) return;
+    state.karat = Number(b.dataset.k);
+    render();
+  });
+  $('grams').addEventListener('input', (e) => { state.grams = e.target.value; render(); });
+  $('shop').addEventListener('input', (e) => { state.shop = e.target.value; render(); });
+  $('tax').addEventListener('change', (e) => { state.tax = e.target.checked; render(); });
+  $('refresh').addEventListener('click', refreshPrice);
 
-  // ---------- البدء ----------
-  load();
-  document.addEventListener('input', onInput);
-  document.addEventListener('focusout', onBlur);
-  $('karats').addEventListener('click', onKarat);
-  $('refresh').addEventListener('click', () => { state.manualMarket = false; refreshPrice(); });
-  state.manualMarket = false; // عند كل فتح نجلب سعراً جديداً
+  $('grams').value = state.grams;
+  $('shop').value = state.shop;
+  $('tax').checked = state.tax;
   render();
-  showPriceTime();
   refreshPrice();
 
   if ('serviceWorker' in navigator) {

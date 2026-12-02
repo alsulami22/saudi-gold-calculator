@@ -1,5 +1,5 @@
 // غيّر رقم الإصدار عند تعديل ملفات التطبيق ليتحدّث عند المستخدمين
-const CACHE = 'gold-calc-v1';
+const CACHE = 'gold-calc-v2';
 const SHELL = [
   './',
   'index.html',
